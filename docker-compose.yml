@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/mrfist95-sketch/company-dashboard:latest
+    image: ghcr.io/mrfist95-sketch/company-dashboard-app:latest
     container_name: company-dashboard-app-1
     restart: unless-stopped
     user: "1001:1001"
@@ -27,7 +27,5 @@ services:
       WATCHTOWER_LABEL_ENABLE: "true"
       WATCHTOWER_CLEANUP: "true"
       WATCHTOWER_POLL_INTERVAL: "60"
-      DOCKER_CONFIG: /config
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./watchtower-auth:/config:ro
