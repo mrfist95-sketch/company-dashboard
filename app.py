@@ -269,7 +269,7 @@ def index():
 
 @app.get("/api/health")
 def health():
-    return jsonify({"ok": True, "time": dt.datetime.now(sections.LOCAL_TZ).isoformat()})
+    return jsonify({"ok": True, "time": dt.datetime.now(sections.LOCAL_TZ).isoformat(), "version": "tco-roles-v2"})
 
 
 @app.get("/api/dashboard")
