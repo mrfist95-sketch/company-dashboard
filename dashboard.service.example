@@ -1,0 +1,20 @@
+# Пример systemd unit для Ubuntu: /etc/systemd/system/company-dashboard.service
+# Команды: sudo cp dashboard.service.example /etc/systemd/system/company-dashboard.service
+#          sudo chown -R www-data:www-data /opt/company-dashboard/data
+#          sudo systemctl daemon-reload && sudo systemctl enable --now company-dashboard
+[Unit]
+Description=Company Results Dashboard (1C + manual plans)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/company-dashboard
+Environment=DASHBOARD_PORT=8090
+Environment=TZ=Asia/Novosibirsk
+ExecStart=/opt/company-dashboard/.venv/bin/gunicorn -w 1 --threads 8 -b 0.0.0.0:8090 --timeout 300 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

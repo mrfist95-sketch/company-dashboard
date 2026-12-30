@@ -1,0 +1,18 @@
+services:
+  app:
+    image: ghcr.io/mrfist95-sketch/company-dashboard:latest
+    container_name: company-dashboard-app-1
+    restart: unless-stopped
+    user: "1001:1001"
+    ports:
+      - "8090:8090"
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Novosibirsk
+      DASHBOARD_PORT: "8090"
+    volumes:
+      - ./data:/app/data
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+      com.centurylinklabs.watchtower.scope: "company-dashboard"
